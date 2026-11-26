@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Safe | Ragging-Free & Grievance Reporting System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="logo">🌿 Campus Safe</div>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#how">How It Works</a>
+      <a href="#report">Report</a>
+      <a href="#track">Track</a>
+      <a href="#helpline">Helpline</a>
+      <a href="#rights">Rights</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <p class="badge">LPU Student Safety Portal</p>
+      <h1>A Ragging-Free Campus Starts With You</h1>
+      <p class="hero-sub">Report safely. Stay anonymous. Track your complaint. Get help any time of day.</p>
+      <a href="#report" class="btn">Report an Incident</a>
+      <a href="#helpline" class="btn btn-outline">Emergency Helpline</a>
+    </div>
+    <div class="hero-box">
+      <h3>🚨 In danger right now?</h3>
+      <p>Do not fill a form. Call immediately.</p>
+      <p class="hero-num">1800-180-5522</p>
+      <a href="tel:18001805522" class="btn small">📞 Call Now</a>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats">
+    <div class="stat">
+      <h2 id="totalReports">0</h2>
+      <p>Reports Received</p>
+    </div>
+    <div class="stat">
+      <h2>24/7</h2>
+      <p>Helpline Available</p>
+    </div>
+    <div class="stat">
+      <h2>100%</h2>
+      <p>Confidential</p>
+    </div>
+    <div class="stat">
+      <h2>4</h2>
+      <p>Report Categories</p>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how" class="section">
+    <h2 class="title">How It Works</h2>
+    <p class="subtitle">Four simple steps to raise your voice safely.</p>
+    <div class="grid">
+      <div class="box">
+        <span class="num-circle">1</span>
+        <h3>Choose a Category</h3>
+        <p>Pick Ragging, Bullying, Hostel Issue or Academic Grievance.</p>
+      </div>
+      <div class="box">
+        <span class="num-circle">2</span>
+        <h3>Describe the Incident</h3>
+        <p>Write what happened, where and when. Stay anonymous if you want.</p>
+      </div>
+      <div class="box">
+        <span class="num-circle">3</span>
+        <h3>Get Your Token</h3>
+        <p>You receive a unique tracking token. Keep it safe.</p>
+      </div>
+      <div class="box">
+        <span class="num-circle">4</span>
+        <h3>Track the Status</h3>
+        <p>Use your token any time to see how the investigation is going.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIES ================= -->
+  <section class="section alt">
+    <h2 class="title light">What Can You Report?</h2>
+    <p class="subtitle light">Every complaint is taken seriously.</p>
+    <div class="grid">
+      <div class="box dark-box">
+        <h3>⚠️ Ragging</h3>
+        <p>Forced tasks, teasing, abuse or any act that causes fear, shame or harm.</p>
+      </div>
+      <div class="box dark-box">
+        <h3>😞 Bullying</h3>
+        <p>Threats, humiliation, exclusion or harassment, in person or online.</p>
+      </div>
+      <div class="box dark-box">
+        <h3>🏠 Hostel Issue</h3>
+        <p>Unsafe rooms, mess problems, warden misconduct or unfair rules.</p>
+      </div>
+      <div class="box dark-box">
+        <h3>📚 Academic Grievance</h3>
+        <p>Unfair marking, attendance disputes or teacher misbehaviour.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REPORT ================= -->
+  <section id="report" class="section">
+    <h2 class="title">Confidential Incident Report</h2>
+    <p class="subtitle">Your safety comes first. Fill in the details below.</p>
+
+    <div class="panel">
+      <form id="reportForm">
+        <label>Select Category</label>
+        <div class="tags">
+          <span class="tag" data-value="Ragging">Ragging</span>
+          <span class="tag" data-value="Bullying">Bullying</span>
+          <span class="tag" data-value="Hostel Issue">Hostel Issue</span>
+          <span class="tag" data-value="Academic Grievance">Academic Grievance</span>
+        </div>
+
+        <label for="title">Subject</label>
+        <input type="text" id="title" placeholder="Short title of the incident">
+
+        <label for="location">Where did it happen?</label>
+        <select id="location">
+          <option value="">-- Select location --</option>
+          <option>Hostel</option>
+          <option>Classroom / Department</option>
+          <option>Canteen / Mess</option>
+          <option>Playground / Sports Area</option>
+          <option>Online / Social Media</option>
+          <option>Other</option>
+        </select>
+
+        <label for="description">Describe the incident</label>
+        <textarea id="description" rows="5" placeholder="What happened? When? Who was involved?"></textarea>
+        <p class="counter"><span id="charCount">0</span> characters</p>
+
+        <div class="toggle-row">
+          <label class="switch">
+            <input type="checkbox" id="anonymous" checked>
+            <span class="slider"></span>
+          </label>
+          <span id="anonLabel">Submitting Anonymously</span>
+        </div>
+
+        <div id="contactBox" class="hidden">
+          <label for="contact">Contact (optional)</label>
+          <input type="text" id="contact" placeholder="Email or phone number">
+        </div>
+
+        <p id="formError" class="error"></p>
+        <button type="submit" class="btn">Submit Report</button>
+      </form>
+
+      <div id="tokenBox" class="token-box hidden">
+        <h3>✅ Report Submitted</h3>
+        <p>Your Complaint Tracking Token:</p>
+        <div class="token" id="tokenText"></div>
+        <button class="btn small" id="copyBtn">Copy Token</button>
+        <a href="#track" class="btn small btn-outline-dark">Go to Track</a>
+        <p class="note">Save this token. You need it to check your complaint status.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRACK ================= -->
+  <section id="track" class="section alt">
+    <h2 class="title light">Track Your Complaint</h2>
+    <p class="subtitle light">Enter the token you received after submitting your report.</p>
+
+    <div class="panel track-panel">
+      <input type="text" id="trackInput" placeholder="Enter token e.g. LPU-AB12CD">
+      <button class="btn" id="trackBtn">Check Status</button>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <!-- ================= HELPLINE ================= -->
+  <section id="helpline" class="section">
+    <h2 class="title">🚨 24/7 Anti-Ragging Helpline</h2>
+    <p class="subtitle">If you are in danger, call immediately.</p>
+    <div class="grid">
+      <div class="help-card">
+        <h3>National Anti-Ragging Helpline</h3>
+        <p class="num">1800-180-5522</p>
+        <a href="tel:18001805522" class="btn small">📞 Call Now</a>
+      </div>
+      <div class="help-card">
+        <h3>Chief Proctor</h3>
+        <p>Proctor Office</p>
+        <p class="num">+91-00000-00001</p>
+        <a href="tel:+910000000001" class="btn small">📞 Call Now</a>
+      </div>
+      <div class="help-card">
+        <h3>Hostel Warden</h3>
+        <p>Warden Office</p>
+        <p class="num">+91-00000-00002</p>
+        <a href="tel:+910000000002" class="btn small">📞 Call Now</a>
+      </div>
+      <div class="help-card">
+        <h3>Campus Security</h3>
+        <p>Available 24/7</p>
+        <p class="num">+91-00000-00003</p>
+        <a href="tel:+910000000003" class="btn small">📞 Call Now</a>
+      </div>
+    </div>
+    <p class="note center">Replace the sample numbers with real proctor contact details.</p>
+  </section>
+
+  <!-- ================= RIGHTS ================= -->
+  <section id="rights" class="section alt">
+    <h2 class="title light">Know Your Rights</h2>
+    <p class="subtitle light">Ragging is a punishable offence. You do not have to tolerate it.</p>
+    <div class="grid">
+      <div class="box dark-box">
+        <h3>What is Ragging?</h3>
+        <p>Any act that causes physical or mental harm, fear, shame or embarrassment to a student.</p>
+      </div>
+      <div class="box dark-box">
+        <h3>What Should You Do?</h3>
+        <p>Do not stay silent. Note the details, report here and inform the proctor or a trusted faculty member.</p>
+      </div>
+      <div class="box dark-box">
+        <h3>What Happens Next?</h3>
+        <p>The anti-ragging committee investigates. Suspension, fines or expulsion can follow.</p>
+      </div>
+      <div class="box dark-box">
+        <h3>Your Privacy</h3>
+        <p>You can report anonymously. You will not be punished for reporting in good faith.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY TIPS ================= -->
+  <section class="section">
+    <h2 class="title">Safety Tips</h2>
+    <p class="subtitle">Small habits that keep you protected.</p>
+    <div class="grid">
+      <div class="box tip">
+        <h3>📝 Keep Records</h3>
+        <p>Write down dates, places and names as soon as something happens.</p>
+      </div>
+      <div class="box tip">
+        <h3>👥 Stay Together</h3>
+        <p>Avoid being alone in isolated places. Stay close to friends you trust.</p>
+      </div>
+      <div class="box tip">
+        <h3>🗣️ Speak Up Early</h3>
+        <p>The sooner you report, the sooner it stops. You are not alone.</p>
+      </div>
+      <div class="box tip">
+        <h3>🤝 Support Others</h3>
+        <p>If you see someone being harassed, help them report it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="section alt">
+    <h2 class="title light">Frequently Asked Questions</h2>
+    <p class="subtitle light">Click a question to see the answer.</p>
+
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button class="faq-q">Is my report really anonymous?</button>
+        <div class="faq-a">Yes. If the anonymous toggle is on, no contact details are saved with your report.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I lose my tracking token?</button>
+        <div class="faq-a">The token is the only way to check your status, so copy it and keep it safe. If it is lost, you can submit a new report.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I report something that happened to a friend?</button>
+        <div class="faq-a">Yes. You can report any incident you have seen or know about.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long does an investigation take?</button>
+        <div class="faq-a">Status goes from Received to Under Review to Action Taken. Serious cases are handled first.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I am in immediate danger?</button>
+        <div class="faq-a">Do not use the form. Call the helpline or campus security right away.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="section">
+    <h2 class="title">Contact & Feedback</h2>
+    <p class="subtitle">Have a suggestion or a question? Send us a message.</p>
+
+    <div class="panel">
+      <form id="contactForm">
+        <label for="cname">Name (optional)</label>
+        <input type="text" id="cname" placeholder="Your name">
+
+        <label for="cmsg">Message</label>
+        <textarea id="cmsg" rows="4" placeholder="Write your message..."></textarea>
+
+        <p id="contactMsg" class="error"></p>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>🌿 Campus Safe</h3>
+        <p>A safe, ragging-free campus for every student.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="#report">Report</a></p>
+        <p><a href="#track">Track</a></p>
+        <p><a href="#helpline">Helpline</a></p>
+      </div>
+      <div>
+        <h3>Emergency</h3>
+        <p>National Helpline: 1800-180-5522</p>
+        <p>Campus Security: 24/7</p>
+      </div>
+    </div>
+    <p class="copy">© 2026 Campus Safe | Ragging-Free & Grievance Reporting System | LPU</p>
+  </footer>
+
+  <button id="topBtn" class="top-btn hidden">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
